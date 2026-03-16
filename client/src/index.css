@@ -1,0 +1,398 @@
+/* ============================================
+   Smart Stray Dog Management — Global Styles
+   Aesthetic: Field-ready utilitarian warmth
+   ============================================ */
+
+:root {
+  /* Color palette */
+  --green:      #2d7a4f;
+  --green-light:#e6f4ec;
+  --green-dark: #1c4d33;
+  --red:        #c0392b;
+  --red-light:  #fdecea;
+  --yellow:     #e67e22;
+  --yellow-light:#fef3e2;
+  --bg:         #f5f0e8;
+  --surface:    #ffffff;
+  --border:     #ddd5c5;
+  --text:       #1a1a1a;
+  --text-muted: #6b6560;
+  --shadow:     0 2px 12px rgba(0,0,0,0.08);
+  --radius:     12px;
+  --radius-sm:  8px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Syne', sans-serif;
+  line-height: 1.2;
+}
+
+/* ---- Layout ---- */
+.container {
+  max-width: 480px;   /* mobile-first max */
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+.page {
+  padding-top: 24px;
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: opacity 0.15s, transform 0.1s;
+  letter-spacing: 0.02em;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary  { background: var(--green);  color: #fff; }
+.btn-danger   { background: var(--red);    color: #fff; }
+.btn-warning  { background: var(--yellow); color: #fff; }
+.btn-outline  {
+  background: transparent;
+  border: 2px solid var(--green);
+  color: var(--green);
+}
+.btn-sm {
+  padding: 10px 16px;
+  font-size: 0.875rem;
+  display: inline-block;
+  width: auto;
+}
+
+/* ---- Form elements ---- */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--green);
+}
+.form-group textarea { min-height: 80px; resize: vertical; }
+
+/* ---- Status badges ---- */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.badge-green  { background: var(--green-light);  color: var(--green-dark); }
+.badge-red    { background: var(--red-light);    color: var(--red); }
+.badge-yellow { background: var(--yellow-light); color: var(--yellow); }
+.badge-gray   { background: #ebebeb; color: #555; }
+
+/* ---- Navbar ---- */
+.navbar {
+  background: var(--green-dark);
+  color: #fff;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar-brand {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.navbar-brand span { font-size: 1.3rem; }
+.navbar-actions { display: flex; gap: 8px; }
+.navbar-link {
+  color: rgba(255,255,255,0.8);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+.navbar-link:hover { background: rgba(255,255,255,0.15); color: #fff; }
+.navbar-link.active { background: rgba(255,255,255,0.2); color: #fff; }
+
+/* ---- Summary cards (dashboard) ---- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 16px;
+  text-align: center;
+}
+.stat-card .stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.stat-card .stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+.stat-green  .stat-num { color: var(--green); }
+.stat-yellow .stat-num { color: var(--yellow); }
+.stat-red    .stat-num { color: var(--red); }
+
+/* ---- Location signal ---- */
+.location-signal {
+  border-radius: var(--radius);
+  padding: 28px 20px;
+  text-align: center;
+  margin: 16px 0;
+}
+.location-signal .signal-icon { font-size: 3.5rem; }
+.location-signal .signal-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin: 8px 0 4px;
+}
+.location-signal .signal-dist {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.signal-safe   { background: var(--green-light); color: var(--green-dark); }
+.signal-danger { background: var(--red-light);   color: var(--red); }
+.signal-check  { background: var(--yellow-light);color: var(--yellow); }
+
+/* ---- Dog profile ---- */
+.dog-photo {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 2px solid var(--border);
+}
+.dog-photo-placeholder {
+  width: 100%;
+  height: 200px;
+  background: #ede7d9;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  border: 2px solid var(--border);
+}
+.dog-id-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0ece4;
+  font-size: 0.95rem;
+}
+.info-row:last-child { border-bottom: none; }
+.info-row .label { color: var(--text-muted); font-size: 0.85rem; }
+
+/* ---- Vaccination row ---- */
+.vac-row {
+  background: var(--green-light);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 8px;
+}
+.vac-row .vac-name { font-weight: 700; font-family: 'Syne', sans-serif; color: var(--green-dark); }
+.vac-row .vac-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+.vac-due .vac-name { color: var(--yellow); }
+.vac-due { background: var(--yellow-light); }
+
+/* ---- QR card ---- */
+.qr-card {
+  background: var(--surface);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.qr-card img { width: 140px; height: 140px; }
+.qr-card .qr-id { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; margin-top: 8px; }
+
+/* ---- Messages ---- */
+.msg { padding: 12px 16px; border-radius: var(--radius-sm); margin-bottom: 12px; font-size: 0.9rem; }
+.msg-success { background: var(--green-light); color: var(--green-dark); }
+.msg-error   { background: var(--red-light);   color: var(--red); }
+
+/* ---- Loading spinner ---- */
+.spinner {
+  display: inline-block;
+  width: 28px; height: 28px;
+  border: 3px solid var(--border);
+  border-top-color: var(--green);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.center { text-align: center; padding: 40px 0; }
+
+/* ---- Section title ---- */
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+.section-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: -12px;
+  margin-bottom: 16px;
+}
+
+/* ---- Report item ---- */
+.report-item {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.report-item .report-type {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: capitalize;
+}
+.report-item .report-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ---- Bottom nav (admin) ---- */
+.bottom-nav {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: var(--green-dark);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  z-index: 100;
+}
+.bottom-nav a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.bottom-nav a .nav-icon { font-size: 1.3rem; display: block; margin-bottom: 2px; }
+.bottom-nav a.active, .bottom-nav a:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.15);
+}
+
+/* ---- Divider ---- */
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+/* ---- Home hero ---- */
+.hero {
+  background: var(--green-dark);
+  color: white;
+  padding: 32px 20px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  margin-bottom: 24px;
+}
+.hero h1 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+.hero p  { font-size: 0.9rem; opacity: 0.8; line-height: 1.6; }
+
+/* ---- Search input ---- */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.search-bar input { flex: 1; }
+
+/* Print only for QR cards */
+@media print {
+  .no-print { display: none !important; }
+  .qr-grid  { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+}

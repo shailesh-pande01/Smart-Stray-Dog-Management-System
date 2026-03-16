@@ -1,0 +1,13 @@
+{
+  "name": "stray-dog-management",
+  "version": "1.0.0",
+  "description": "Smart Stray Dog Management System for NGOs",
+  "scripts": {
+    "install-all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently \"cd server && npm run dev\" \"cd client && npm run dev\"",
+    "seed": "cd server && node seed.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
